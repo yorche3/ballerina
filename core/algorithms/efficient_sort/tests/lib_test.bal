@@ -9,7 +9,7 @@ type SortCase record {|
     int[][] standardOutputs;
 |};
 
-// Fixtures: one row per case of the specification's test table
+// Casos base de ordenamiento de la especificación.
 final SortCase[] sortCases = [
     {name: "unordered sequence", standardInputs: [[12, 11, 13, 5, 6, 7]], standardOutputs: [[5, 6, 7, 11, 12, 13]]},
     {name: "sequence with duplicates", standardInputs: [[4, 10, 3, 5, 1, 4]], standardOutputs: [[1, 3, 4, 4, 5, 10]]},
@@ -26,7 +26,7 @@ final SortCase[] sortCases = [
 final int[] absentProbeZero = [0];
 final int[] absentProbeNegative = [-1];
 
-// Reference LLRB insertion sequences from the specification
+// Secuencias de referencia para verificar las invariantes del LLRB tras cada inserción.
 final int[][] treeInputs = [
     [1, 2],
     [3, 2, 1],
@@ -59,7 +59,7 @@ function beforeSuiteFunc() {
     io:println("Starting efficient_sort test suite...");
 }
 
-// Shared executor: every case against one algorithm, on isolated copies
+// Ejecutor compartido: valida cada caso sobre copias aisladas.
 function runSortCases(SortFunction sorter, string subject) {
     foreach SortCase sortCase in sortCases {
         foreach int i in 0 ..< sortCase.standardInputs.length() {
@@ -172,7 +172,7 @@ function testRedBlackTreeSortAbsent() {
     assertAbsent(redBlackTreeSort, "redBlackTreeSort");
 }
 
-// Heap invariants: parent >= children over the first n items
+// Invariantes del heap: `padre >= hijos` en los primeros `n` elementos.
 function heapViolation(int[] arr, int n) returns string? {
     foreach int i in 0 ..< n {
         int left = 2 * i + 1;
@@ -187,7 +187,7 @@ function heapViolation(int[] arr, int n) returns string? {
     return ();
 }
 
-// Sorted suffix from `active` on, and every prefix value <= every suffix value
+// Sufijo ordenado desde `active` y todo valor del prefijo `<=` inicio del sufijo.
 function suffixViolation(int[] arr, int active) returns string? {
     foreach int i in active ..< arr.length() - 1 {
         if arr[i] > arr[i + 1] {
@@ -228,7 +228,7 @@ function testHeapInvariants() {
     }
 }
 
-// Red-black invariants: returns [blackHeight, countSum] or the violation
+// Invariantes del LLRB: devuelve `[alturaNegra, sumaContadores]` o el fallo detectado.
 function treeCheck(RedBlackNode? node, int? lower, int? upper, boolean parentRed) returns [int, int]|string {
     if node is () {
         return [1, 0];
