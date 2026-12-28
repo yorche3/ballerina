@@ -28,8 +28,15 @@ algorithms/
 │   ├── tests/
 │   │   └── lib_test.bal
 │   └── README.md
-└── efficient_sort/              # 08_Efficient_Sort
-    ├── efficient_sort.bal
+├── efficient_sort/              # 08_Efficient_Sort
+│   ├── efficient_sort.bal
+│   ├── Ballerina.toml
+│   ├── Dependencies.toml
+│   ├── tests/
+│   │   └── lib_test.bal
+│   └── README.md
+└── distributed_sort/            # 09_Distributed_Sort
+    ├── distributed_sort.bal
     ├── Ballerina.toml
     ├── Dependencies.toml
     ├── tests/
@@ -47,7 +54,7 @@ algorithms/
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `bal test` (paquete) | 4 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `bal test` (paquete) | 23 | ✅ |
 | [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `bal test` (paquete) | 14 | ✅ |
-| `distributed_sort` | [09_Distributed_Sort](https://yorche3.github.io/programming_languages/core/algorithms/09_Distributed_Sort/) | — | — | 📋 |
+| [`distributed_sort/`](distributed_sort/) | [09_Distributed_Sort](https://yorche3.github.io/programming_languages/core/algorithms/09_Distributed_Sort/) | `bal test` (paquete) | 7 | 🔧 Implementado / Implemented (cierre pendiente / close pending) |
 | `searching` | [10_Searching](https://yorche3.github.io/programming_languages/core/algorithms/10_Searching/) | — | — | 📋 |
 
 > **ES:** `naive_sort`, `data_structures_basics`, `data_structures_advanced` y `efficient_sort` son las implementaciones homologadas de esta fase en Ballerina. Los módulos restantes siguen el orden de la numeración canónica `09_` a `10_`.
