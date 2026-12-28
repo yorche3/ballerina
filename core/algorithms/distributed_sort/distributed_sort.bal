@@ -120,12 +120,10 @@ public function countingSort(int[]? arr) returns int[]? {
     }
     int max_val = maximum(arr);
     // La tabla es de k = max_val + 1 celdas, calculada en decimal para no
-    // desbordar `int`; con max_val = int:MAX_VALUE, k no cabe en `int` y la
-    // tabla no es representable: se devuelve el indicador de fallo ().
+    // desbordar `int`. Si k no cabe en `int` o no hay memoria para la tabla,
+    // falla el propio runtime (conversión, longitud del array o memoria): la
+    // entrada es válida y () queda reservado para la ausencia.
     decimal kd = <decimal>max_val + <decimal>1;
-    if kd > <decimal>int:MAX_VALUE {
-        return ();
-    }
     int k = <int>kd;
     int[] count = [];
     count.setLength(k);
